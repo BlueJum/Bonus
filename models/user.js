@@ -23,6 +23,16 @@ let User = mongoose.Schema({
         trim:true,
         required: 'Email is required'
     },
+    googleId:
+    {
+        type:String,
+        default:""
+    },
+    githubId:
+    {
+        type:String,
+        default:""
+    },
     displayName:
     {
         type:String,

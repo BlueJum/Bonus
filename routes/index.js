@@ -92,6 +92,16 @@ router.get('/logout',(req,res,next)=>{
   res.redirect('/');
 })
 
+// Google: send the user to Google, then Google sends them back to the callback
+router.get('/auth/google', passport.authenticate('google', { scope: ['profile', 'email'] }));
+router.get('/auth/google/callback',
+    passport.authenticate('google', { failureRedirect: '/login' }),
+    (req, res) => res.redirect('/assignments'));
 
+// GitHub: send the user to GitHub, then GitHub sends them back to the callback
+router.get('/auth/github', passport.authenticate('github', { scope: ['user:email'] }));
+router.get('/auth/github/callback',
+    passport.authenticate('github', { failureRedirect: '/login' }),
+    (req, res) => res.redirect('/assignments'));
 
 module.exports = router;
